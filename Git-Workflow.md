@@ -1,5 +1,3 @@
-# Git workflow
-
 This project follows the `GitFlow Workflow` standard as outlined by Atlassian, found [here](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow). Read the article for a more detailed overview of the workflow described below.
 
 
