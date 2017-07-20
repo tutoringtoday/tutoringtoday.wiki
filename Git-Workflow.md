@@ -73,19 +73,19 @@ BAD:
 
 
 ### The `master` branch
-The `master` branch must only contain **production ready** code. Commits should never be made directly into the `master` branch - changes should only be merged from a reviewed `release-*` branch (see [`release-*` branches](#release--branches)).  If an issue is found with the `master` branch after a merge, an `issue-*` branch should be used to resolve the issue before being merged back into `master` (see [`issue-*` branches](#issue--branches)).
+The `master` branch must only contain **production ready** code. Commits should never be made directly into the `master` branch - changes should only be merged from a reviewed `release-*` branch (see [`release/*` branches](#release-branches)).  If an issue is found with the `master` branch after a merge, an `issue/*` branch should be used to resolve the issue before being merged back into `master` (see [`issue/*` branches](#issue-branches)).
 
-To merge changes from a `release-*` branch into master, switch to the `master` branch, then merge the release with this command:
+To merge changes from a `release/*` branch into master, switch to the `master` branch, then merge the release with this command:
 ```
 git checkout master
 git merge --no-ff release-* -m "<merge message>"
 ```
 *Ensure you include a meaningful merge message.*
 
-When you merge a `release-*` branch into `master`, the released code should also be merged back into the `develop` branch so that any changes are available there as well. Switch to the `develop` branch, then merge the `release-*` branch back into the `develop` branch:
+When you merge a `release/*` branch into `master`, the released code should also be merged back into the `develop` branch so that any changes are available there as well. Switch to the `develop` branch, then merge the `release/*` branch back into the `develop` branch:
 ```
 git checkout develop
-git merge --no-ff release-* -m "<merge message>"
+git merge --no-ff release/* -m "<merge message>"
 ```
 
 Whenever you merge something into master, you should tag the commit for easy reference. The tag should match the version as described by the `release-*` branch.
@@ -97,40 +97,40 @@ git push --tags
 
 
 ### The `develop` branch
-The `develop` branch should contain code from newly developed features that have been reviewed and are ready for release. Commits should never be made directly into the `develop` branch - changes should only be merged from a  `feature-*` branch.
+The `develop` branch should contain code from newly developed features that have been reviewed and are ready for release. Commits should never be made directly into the `develop` branch - changes should only be merged from a  `feature/*` branch.
 
-To merge a `feature-*` branch into master, switch to the `develop` branch, then merge the features:
+To merge a `feature/*` branch into master, switch to the `develop` branch, then merge the features:
 ```
 git checkout develop
-git merge --no-ff feature-* -m "<merge message>"
+git merge --no-ff feature/* -m "<merge message>"
 ```
 *Ensure you include a meaningful merge message.*
 
 
-### `feature-*` branches
-Each new feature should be developed independently on a `feature-*` branch, where `*` is a short name that describes the feature. New feature branches should be created from the `develop` branch, and completed features should be merged back into the `develop` branch once it has been reviewed and tested.
+### `feature/*` branches
+Each new feature should be developed independently on a `feature/*` branch, where `*` is a short name that describes the feature. New feature branches should be created from the `develop` branch, and completed features should be merged back into the `develop` branch once it has been reviewed and tested.
 
 To create a new feature branch that branches off the `develop` branch, use this command (*replace* `*` *with the feature name*):
 ```
-git checkout -b feature-* develop
+git checkout -b feature/* develop
 ```
 
 
-### `release-*` branches
-Release branches are used to review changes to the code before it is merged into the `master` branch and go live. New features should **never** be added in a `release-*` branch - these should only be used for committing minor bug fixes. Release branches should follow a clear versioning convention such as `release-0.0.1`, and are to be created from the `develop` branch.
+### `release/*` branches
+Release branches are used to review changes to the code before it is merged into the `master` branch and go live. New features should **never** be added in a `release/*` branch - these should only be used for committing minor bug fixes. Release branches should follow a clear versioning convention such as `release/v0.0.1`, and are to be created from the `develop` branch.
 
 To create a new release branch that branches off the `develop` branch, use this command (*replace* `*` *with the release version*):
 ```
-git checkout -b release-* develop
+git checkout -b release/* develop
 ```
 
 
-### `issue-*` branches
-Issue branches are only used when a critical issue have been detected in the `master` branch. They should be used to apply fixes only - no new features should be added. Issue branches should follow a clear numbering convention such as `issue-0001`, and are to be created from the `master` branch.
+### `issue/*` branches
+Issue branches are only used when a critical issue have been detected in the `master` branch. They should be used to apply fixes only - no new features should be added. Issue branches should follow a clear numbering convention such as `issue/bug-0001`, and are to be created from the `master` branch.
 
-Any fixes merged into the `master` branch should also be merged in to the `develop` branch. To merge a `issue-*` branch in to `master`, switch to the `master` branch and use the following command:
+Any fixes merged into the `master` branch should also be merged in to the `develop` branch. To merge a `issue/*` branch in to `master`, switch to the `master` branch and use the following command:
 ```
-git merge --no-ff issue-* -m "<fix description>"
+git merge --no-ff issue/* -m "<fix description>"
 ```
 
-Then remember to switch to the `develop` branch and merge the `issue-*` branch into `develop` too with the same command as above.
+Then remember to switch to the `develop` branch and merge the `issue/*` branch into `develop` too with the same command as above.
