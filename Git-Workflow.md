@@ -27,9 +27,14 @@ To discard changes to a file:
 git checkout -- <file name>
 ```
 
-To check which branch you're on and to see which branches are available:
+To check which branch you're on and to see which branches are available locally:
 ```
 git branch
+```
+
+To see remote branches:
+```
+git branch -r
 ```
 
 To switch to another branch:
